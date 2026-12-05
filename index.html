@@ -582,5 +582,248 @@
   src="https://unpkg.com/@formspree/ajax@1"
   defer>
 </script>
+        <!-- ========================================== -->
+    <!-- AI Insurance Assistant (Floating Chat UI)  -->
+    <!-- ========================================== -->
+    <div id="ai-widget-container" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        
+        <!-- Chat Window -->
+        <div id="ai-chat-window" class="hidden mb-3 w-[92vw] sm:w-96 h-[500px] max-h-[78vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden transition-all duration-300">
+            
+            <!-- Chat Header -->
+            <div class="bg-lic-blue text-white p-4 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-lic-yellow text-lic-dark flex items-center justify-center font-bold text-lg shadow">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight">LIC AI Assistant</h3>
+                        <p class="text-xs text-blue-100 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span> Online | Hindi & English
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="ai-clear-btn" title="Clear Chat" class="text-blue-200 hover:text-white p-1.5 rounded-lg transition">
+                        <i class="fas fa-trash-alt text-sm"></i>
+                    </button>
+                    <button id="ai-close-btn" title="Close" class="text-blue-200 hover:text-white p-1.5 rounded-lg transition">
+                        <i class="fas fa-times text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="ai-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50">
+                <!-- Welcome Message -->
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed max-w-[85%]">
+                        नमस्ते! 🙏 मैं आपका <strong>LIC AI Assistant</strong> हूँ। आप मुझसे LIC प्लान्स, टैक्स बेनिफिट्स, चाइल्ड प्लान या पेंशन के बारे में हिंदी या इंग्लिश में कुछ भी पूछ सकते हैं।
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestion Chips -->
+            <div id="ai-suggestions" class="px-3 py-2 bg-slate-50 border-t border-slate-100 flex gap-2 overflow-x-auto">
+                <button type="button" onclick="sendQuickPrompt('Best LIC plan for child education?')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
+                    🎓 Child Plan
+                </button>
+                <button type="button" onclick="sendQuickPrompt('Term vs Endowment plan me kya antar hai?')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
+                    🛡️ Term vs Endowment
+                </button>
+                <button type="button" onclick="sendQuickPrompt('LIC me 80C tax benefit kaise milta hai?')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
+                    💰 Tax Benefits
+                </button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="ai-chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <input type="text" id="ai-user-input" placeholder="अपना सवाल यहाँ लिखें..." autocomplete="off" required
+                    class="flex-1 px-4 py-2.5 text-sm rounded-full border border-slate-300 focus:ring-2 focus:ring-lic-blue focus:border-transparent outline-none bg-slate-50">
+                <button type="submit" id="ai-send-btn" class="w-10 h-10 rounded-full bg-lic-blue hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition shrink-0">
+                    <i class="fas fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Toggle Button -->
+        <button id="ai-toggle-btn" class="group bg-lic-blue hover:bg-blue-700 text-white px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 border-2 border-lic-yellow">
+            <i class="fas fa-robot text-xl text-lic-yellow group-hover:scale-110 transition-transform"></i>
+            <span class="font-bold text-sm sm:text-base">Ask LIC AI</span>
+        </button>
+    </div>
+
+    <!-- AI Assistant JavaScript (Powered by Gemini API) -->
+    <script>
+        const aiToggleBtn = document.getElementById('ai-toggle-btn');
+        const aiChatWindow = document.getElementById('ai-chat-window');
+        const aiCloseBtn = document.getElementById('ai-close-btn');
+        const aiClearBtn = document.getElementById('ai-clear-btn');
+        const aiChatForm = document.getElementById('ai-chat-form');
+        const aiUserInput = document.getElementById('ai-user-input');
+        const aiMessages = document.getElementById('ai-messages');
+        const aiSendBtn = document.getElementById('ai-send-btn');
+
+        let aiChatHistory = [];
+
+        aiToggleBtn.addEventListener('click', () => {
+            aiChatWindow.classList.toggle('hidden');
+            if (!aiChatWindow.classList.contains('hidden')) {
+                aiUserInput.focus();
+            }
+        });
+
+        aiCloseBtn.addEventListener('click', () => {
+            aiChatWindow.classList.add('hidden');
+        });
+
+        aiClearBtn.addEventListener('click', () => {
+            aiChatHistory = [];
+            aiMessages.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed max-w-[85%]">
+                        चैट साफ कर दी गई है। आप LIC प्लान्स के बारे में नया सवाल पूछ सकते हैं! 🙏
+                    </div>
+                </div>
+            `;
+        });
+
+        function sendQuickPrompt(text) {
+            aiUserInput.value = text;
+            aiChatForm.dispatchEvent(new Event('submit'));
+        }
+
+        function formatAIText(text) {
+            const escaped = text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+            return escaped
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function appendMessage(role, text) {
+            const wrapper = document.createElement('div');
+            if (role === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="bg-lic-blue text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm leading-relaxed max-w-[85%]">
+                        ${formatAIText(text)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed max-w-[85%]">
+                        ${formatAIText(text)}
+                    </div>
+                `;
+            }
+            aiMessages.appendChild(wrapper);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        function showLoading() {
+            const loader = document.createElement('div');
+            loader.id = 'ai-loading-bubble';
+            loader.className = 'flex items-start gap-2.5';
+            loader.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="bg-white border border-slate-200 text-slate-500 px-4 py-3 rounded-2xl rounded-tl-none shadow-sm text-sm flex items-center gap-1.5">
+                    <span class="w-2 h-2 bg-lic-blue rounded-full animate-bounce"></span>
+                    <span class="w-2 h-2 bg-lic-blue rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+                    <span class="w-2 h-2 bg-lic-blue rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                </div>
+            `;
+            aiMessages.appendChild(loader);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        function removeLoading() {
+            const loader = document.getElementById('ai-loading-bubble');
+            if (loader) loader.remove();
+        }
+
+        async function fetchGeminiResponse(userText) {
+            // 👇 यहाँ अपनी Free Gemini API Key डालें 👇
+            const apiKey = "YOUR_GEMINI_API_KEY";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `You are a polite, trustworthy, and helpful AI Assistant for an authorized LIC (Life Insurance Corporation of India) Advisor's website.
+- Reply in the same language the user uses (Hindi, Hinglish, or English).
+- Keep answers concise, clear, and easy to understand (under 120 words unless detailed explanation is asked).
+- Explain LIC insurance concepts (Term Assurance, Endowment, Money Back, Child Plans, Pension/Annuity, Section 80C & 10(10D) tax benefits) accurately in general terms.
+- Remind users that exact premium quotes and policy illustrations depend on age, sum assured, and current LIC terms, and encourage them to fill out the Contact Form on this website or call the advisor for a free personalized consultation.`;
+
+            aiChatHistory.push({ role: "user", parts: [{ text: userText }] });
+
+            const payload = {
+                contents: aiChatHistory,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (replyText) {
+                    aiChatHistory.push({ role: "model", parts: [{ text: replyText }] });
+                    return replyText;
+                } else {
+                    throw new Error('Empty response');
+                }
+            } catch (err) {
+                aiChatHistory.pop();
+                return "माफ़ कीजिए, अभी AI से जुड़ने में समस्या आ रही है। कृपया थोड़ी देर बाद प्रयास करें या नीचे दिए गए Contact Form से सीधे संपर्क करें।";
+            }
+        }
+
+        aiChatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = aiUserInput.value.trim();
+            if (!text) return;
+
+            aiUserInput.value = '';
+            aiUserInput.disabled = true;
+            aiSendBtn.disabled = true;
+
+            appendMessage('user', text);
+            showLoading();
+
+            const reply = await fetchGeminiResponse(text);
+
+            removeLoading();
+            appendMessage('model', reply);
+
+            aiUserInput.disabled = false;
+            aiSendBtn.disabled = false;
+            aiUserInput.focus();
+        });
+    </script>
+
 </body>
 </html>
