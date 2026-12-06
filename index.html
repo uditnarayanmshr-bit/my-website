@@ -583,291 +583,127 @@
   src="https://unpkg.com/@formspree/ajax@1"
   defer>
     </script>
-    <!-- ================================================ -->
-    <!-- Smart LIC AI Assistant (No API Key Required)     -->
-    <!-- ================================================ -->
-    <div id="ai-widget-container" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <!-- ===== NEW LIC SMART AI WIDGET ===== -->
+<div style="position:fixed; bottom:20px; right:20px; z-index:9999; font-family:sans-serif;">
+    
+    <!-- Chat Box -->
+    <div id="licBotWindow" style="display:none; flex-direction:column; width:330px; max-width:90vw; height:460px; max-height:75vh; background:#ffffff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.25); border:1px solid #cbd5e1; overflow:hidden; margin-bottom:12px;">
         
-        <!-- Chat Window -->
-        <div id="ai-chat-window" class="hidden mb-3 w-[92vw] sm:w-96 h-[500px] max-h-[78vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden transition-all duration-300">
-            
-            <!-- Chat Header -->
-            <div class="bg-lic-blue text-white p-4 flex items-center justify-between shadow-sm">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-lic-yellow text-lic-dark flex items-center justify-center font-bold text-lg shadow">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-base leading-tight">LIC Smart Assistant</h3>
-                        <p class="text-xs text-blue-100 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span> 24x7 Online | Hindi & English
-                        </p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="ai-clear-btn" title="Clear Chat" class="text-blue-200 hover:text-white p-1.5 rounded-lg transition">
-                        <i class="fas fa-trash-alt text-sm"></i>
-                    </button>
-                    <button id="ai-close-btn" title="Close" class="text-blue-200 hover:text-white p-1.5 rounded-lg transition">
-                        <i class="fas fa-times text-lg"></i>
-                    </button>
-                </div>
+        <!-- Header -->
+        <div style="background:#0055A5; color:#ffffff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-weight:bold; font-size:15px;">🤖 LIC Smart Assistant</div>
+                <div style="font-size:11px; color:#dbeafe;">● Online | Hindi & English</div>
             </div>
-
-            <!-- Chat Messages Area -->
-            <div id="ai-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50">
-                <!-- Welcome Message -->
-                <div class="flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed max-w-[85%]">
-                        नमस्ते! 🙏 मैं आपका <strong>LIC Smart Assistant</strong> हूँ।<br><br>
-                        आप मुझसे नीचे दिए किसी भी विषय पर सवाल पूछ सकते हैं:<br>
-                        • चाइल्ड प्लान (Child Plan)<br>
-                        • टर्म व एंडोमेंट प्लान (Jeevan Anand / Labh / Umang)<br>
-                        • पेंशन और रिटायरमेंट प्लान<br>
-                        • टैक्स बचत (80C), लोन और डॉक्यूमेंट्स
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Suggestion Buttons -->
-            <div id="ai-suggestions" class="px-3 py-2 bg-slate-50 border-t border-slate-100 flex gap-2 overflow-x-auto">
-                <button type="button" onclick="sendQuickPrompt('Child plan ke bare me bataye')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
-                    🎓 Child Plan
-                </button>
-                <button type="button" onclick="sendQuickPrompt('Best LIC saving plans kaun se hai?')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
-                    💰 Best Plans
-                </button>
-                <button type="button" onclick="sendQuickPrompt('Term insurance kya hota hai?')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
-                    🛡️ Term Plan
-                </button>
-                <button type="button" onclick="sendQuickPrompt('Pension plan ke bare me bataye')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
-                    👴 Pension
-                </button>
-                <button type="button" onclick="sendQuickPrompt('Tax benefit kaise milta hai?')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
-                    📄 Tax Benefit
-                </button>
-                <button type="button" onclick="sendQuickPrompt('LIC policy ke liye kya documents chahiye?')" class="whitespace-nowrap text-xs bg-white hover:bg-blue-50 text-lic-blue border border-blue-200 px-3 py-1.5 rounded-full transition shadow-sm">
-                    📋 Documents
-                </button>
-            </div>
-
-            <!-- Chat Input Form -->
-            <form id="ai-chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
-                <input type="text" id="ai-user-input" placeholder="अपना सवाल यहाँ लिखें..." autocomplete="off" required
-                    class="flex-1 px-4 py-2.5 text-sm rounded-full border border-slate-300 focus:ring-2 focus:ring-lic-blue focus:border-transparent outline-none bg-slate-50">
-                <button type="submit" id="ai-send-btn" class="w-10 h-10 rounded-full bg-lic-blue hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition shrink-0">
-                    <i class="fas fa-paper-plane text-sm"></i>
-                </button>
-            </form>
+            <button type="button" onclick="toggleLicBot()" style="background:none; border:none; color:#ffffff; font-size:20px; cursor:pointer; padding:4px 8px;">✕</button>
         </div>
 
-        <!-- Floating Toggle Button -->
-        <button id="ai-toggle-btn" class="group bg-lic-blue hover:bg-blue-700 text-white px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 border-2 border-lic-yellow">
-            <i class="fas fa-robot text-xl text-lic-yellow group-hover:scale-110 transition-transform"></i>
-            <span class="font-bold text-sm sm:text-base">Ask LIC AI</span>
-        </button>
+        <!-- Messages -->
+        <div id="licBotMessages" style="flex:1; padding:14px; overflow-y:auto; background:#f8fafc; font-size:13.5px; line-height:1.5; color:#1e293b;">
+            <div style="background:#ffffff; border:1px solid #e2e8f0; padding:10px 12px; border-radius:12px; margin-bottom:10px;">
+                नमस्ते! 🙏 मैं आपका <b>LIC AI Assistant</b> हूँ। नीचे दिए बटन पर क्लिक करें या अपना सवाल लिखें।
+            </div>
+        </div>
+
+        <!-- Quick Buttons -->
+        <div style="padding:8px; background:#f1f5f9; border-top:1px solid #e2e8f0; display:flex; gap:6px; overflow-x:auto;">
+            <button type="button" onclick="askLicBot('Child Plan')" style="white-space:nowrap; font-size:11px; background:#fff; color:#0055A5; border:1px solid #93c5fd; padding:5px 10px; border-radius:20px; cursor:pointer;">🎓 Child Plan</button>
+            <button type="button" onclick="askLicBot('Best LIC Plans')" style="white-space:nowrap; font-size:11px; background:#fff; color:#0055A5; border:1px solid #93c5fd; padding:5px 10px; border-radius:20px; cursor:pointer;">💰 Best Plans</button>
+            <button type="button" onclick="askLicBot('Term Plan')" style="white-space:nowrap; font-size:11px; background:#fff; color:#0055A5; border:1px solid #93c5fd; padding:5px 10px; border-radius:20px; cursor:pointer;">🛡️ Term Plan</button>
+            <button type="button" onclick="askLicBot('Pension Plan')" style="white-space:nowrap; font-size:11px; background:#fff; color:#0055A5; border:1px solid #93c5fd; padding:5px 10px; border-radius:20px; cursor:pointer;">👴 Pension</button>
+            <button type="button" onclick="askLicBot('Tax Benefit')" style="white-space:nowrap; font-size:11px; background:#fff; color:#0055A5; border:1px solid #93c5fd; padding:5px 10px; border-radius:20px; cursor:pointer;">📄 Tax</button>
+            <button type="button" onclick="askLicBot('Documents')" style="white-space:nowrap; font-size:11px; background:#fff; color:#0055A5; border:1px solid #93c5fd; padding:5px 10px; border-radius:20px; cursor:pointer;">📋 Documents</button>
+        </div>
+
+        <!-- Input Area -->
+        <form onsubmit="return submitLicBot(event)" style="display:flex; padding:10px; background:#ffffff; border-top:1px solid #e2e8f0; gap:8px;">
+            <input type="text" id="licBotInput" placeholder="सवाल यहाँ लिखें..." autocomplete="off" required style="flex:1; padding:9px 14px; border:1px solid #cbd5e1; border-radius:24px; font-size:13px; outline:none;">
+            <button type="submit" style="background:#0055A5; color:#ffffff; border:none; width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:15px;">➤</button>
+        </form>
     </div>
 
-    <!-- Smart LIC Assistant Logic (100% Free & Works Offline/GitHub) -->
-    <script>
-        const aiToggleBtn = document.getElementById('ai-toggle-btn');
-        const aiChatWindow = document.getElementById('ai-chat-window');
-        const aiCloseBtn = document.getElementById('ai-close-btn');
-        const aiClearBtn = document.getElementById('ai-clear-btn');
-        const aiChatForm = document.getElementById('ai-chat-form');
-        const aiUserInput = document.getElementById('ai-user-input');
-        const aiMessages = document.getElementById('ai-messages');
+    <!-- Floating Open Button -->
+    <button type="button" onclick="toggleLicBot()" style="background:#0055A5; color:#ffffff; border:2px solid #FDB813; padding:12px 20px; border-radius:50px; font-weight:bold; font-size:14px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,0.25); display:flex; align-items:center; gap:8px; margin-left:auto;">
+        🤖 Ask LIC AI
+    </button>
+</div>
 
-        aiToggleBtn.addEventListener('click', () => {
-            aiChatWindow.classList.toggle('hidden');
-            if (!aiChatWindow.classList.contains('hidden')) {
-                aiUserInput.focus();
-            }
-        });
+<script>
+function toggleLicBot() {
+    var win = document.getElementById('licBotWindow');
+    if (win.style.display === 'none' || win.style.display === '') {
+        win.style.display = 'flex';
+    } else {
+        win.style.display = 'none';
+    }
+}
 
-        aiCloseBtn.addEventListener('click', () => {
-            aiChatWindow.classList.add('hidden');
-        });
+function askLicBot(text) {
+    document.getElementById('licBotInput').value = text;
+    submitLicBot();
+}
 
-        aiClearBtn.addEventListener('click', () => {
-            aiMessages.innerHTML = `
-                <div class="flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed max-w-[85%]">
-                        चैट साफ कर दी गई है। आप LIC प्लान्स के बारे में नया सवाल पूछ सकते हैं! 🙏
-                    </div>
-                </div>
-            `;
-        });
+function submitLicBot(e) {
+    if (e) e.preventDefault();
+    var input = document.getElementById('licBotInput');
+    var msg = input.value.trim();
+    if (!msg) return false;
 
-        function sendQuickPrompt(text) {
-            aiUserInput.value = text;
-            aiChatForm.dispatchEvent(new Event('submit'));
-        }
+    var box = document.getElementById('licBotMessages');
+    var safeMsg = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-        function appendMessage(role, htmlText) {
-            const wrapper = document.createElement('div');
-            if (role === 'user') {
-                const safeText = htmlText.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-                wrapper.className = 'flex justify-end';
-                wrapper.innerHTML = `
-                    <div class="bg-lic-blue text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm leading-relaxed max-w-[85%]">
-                        ${safeText}
-                    </div>
-                `;
-            } else {
-                wrapper.className = 'flex items-start gap-2.5';
-                wrapper.innerHTML = `
-                    <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed max-w-[85%]">
-                        ${htmlText}
-                    </div>
-                `;
-            }
-            aiMessages.appendChild(wrapper);
-            aiMessages.scrollTop = aiMessages.scrollHeight;
-        }
+    // User Message
+    box.innerHTML += '<div style="text-align:right; margin-bottom:10px;"><span style="display:inline-block; background:#0055A5; color:#fff; padding:8px 12px; border-radius:12px; text-align:left; max-width:85%;">' + safeMsg + '</span></div>';
+    input.value = '';
+    box.scrollTop = box.scrollHeight;
 
-        function showLoading() {
-            const loader = document.createElement('div');
-            loader.id = 'ai-loading-bubble';
-            loader.className = 'flex items-start gap-2.5';
-            loader.innerHTML = `
-                <div class="w-7 h-7 rounded-full bg-lic-blue text-white flex items-center justify-center text-xs shrink-0 mt-1">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <div class="bg-white border border-slate-200 text-slate-500 px-4 py-3 rounded-2xl rounded-tl-none shadow-sm text-sm flex items-center gap-1.5">
-                    <span class="w-2 h-2 bg-lic-blue rounded-full animate-bounce"></span>
-                    <span class="w-2 h-2 bg-lic-blue rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
-                    <span class="w-2 h-2 bg-lic-blue rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
-                </div>
-            `;
-            aiMessages.appendChild(loader);
-            aiMessages.scrollTop = aiMessages.scrollHeight;
-        }
+    // Bot Reply
+    var reply = getLicBotAnswer(msg);
+    setTimeout(function() {
+        box.innerHTML += '<div style="background:#ffffff; border:1px solid #e2e8f0; padding:10px 12px; border-radius:12px; margin-bottom:10px; max-width:90%;">' + reply + '</div>';
+        box.scrollTop = box.scrollHeight;
+    }, 300);
 
-        function removeLoading() {
-            const loader = document.getElementById('ai-loading-bubble');
-            if (loader) loader.remove();
-        }
+    return false;
+}
 
-        // Smart LIC Knowledge Base (Hindi + Hinglish + English)
-        function getSmartLICResponse(input) {
-            const q = input.toLowerCase();
+function getLicBotAnswer(text) {
+    var q = text.toLowerCase();
 
-            // 1. Greetings
-            if (/^(hi|hello|hey|namaste|namaskar|hii|नमस्ते|हेलो|हाय)/.test(q.trim())) {
-                return `नमस्ते! 🙏 बताइए, आज मैं आपकी क्या मदद कर सकता हूँ?<br><br>आप किसी भी <strong>LIC प्लान (Child, Term, Saving, Pension)</strong>, टैक्स बचत, या प्रीमियम के बारे में पूछ सकते हैं।`;
-            }
+    if (/^(hi|hello|hey|namaste|namaskar|नमस्ते|हेलो)/.test(q)) {
+        return 'नमस्ते! 🙏 आप मुझसे <b>Child Plan, Term Plan, Jeevan Anand/Utsav, Pension, Tax या Documents</b> के बारे में पूछ सकते हैं।';
+    }
+    if (q.includes('child') || q.includes('bacch') || q.includes('bach') || q.includes('education') || q.includes('shadi') || q.includes('amritbaal') || q.includes('tarun') || q.includes('बच्च')) {
+        return '🎓 <b>LIC चाइल्ड प्लान्स:</b><br>• <b>LIC Amritbaal:</b> बच्चों की पढ़ाई के लिए गारंटीड रिटर्न।<br>• <b>LIC Jeevan Tarun:</b> 20-25 साल की उम्र में नियमित पैसे।<br>✅ इसमें <i>Premium Waiver Benefit</i> मिलता है जिससे बच्चे का भविष्य हमेशा सुरक्षित रहता है।';
+    }
+    if (q.includes('term') || q.includes('amar') || q.includes('yuva') || q.includes('टर्म')) {
+        return '🛡️ <b>LIC टर्म प्लान:</b><br>कम प्रीमियम में ₹50 लाख से ₹1 करोड़+ का बड़ा लाइफ कवर। प्रमुख प्लान: <b>LIC Jeevan Amar</b> और <b>LIC Yuva Term</b>।';
+    }
+    if (q.includes('umang') || q.includes('utsav') || q.includes('lifetime') || q.includes('उत्सव') || q.includes('उमंग')) {
+        return '🌟 <b>आजीवन इनकम प्लान:</b><br>• <b>LIC Jeevan Utsav:</b> सीमित साल प्रीमियम भरें और जीवन भर हर साल <b>10% गारंटीड इनकम</b> पाएँ।<br>• <b>LIC Jeevan Umang:</b> 100 साल तक कवर और हर साल 8% गारंटीड रिटर्न।';
+    }
+    if (q.includes('anand') || q.includes('labh') || q.includes('best') || q.includes('saving') || q.includes('plan') || q.includes('बचत') || q.includes('प्लान')) {
+        return '💰 <b>बेस्ट LIC बचत प्लान्स:</b><br>1. <b>LIC Jeevan Labh:</b> कम साल भरकर ज़्यादा रिटर्न।<br>2. <b>LIC New Jeevan Anand:</b> मैच्योरिटी के बाद भी आजीवन लाइफ कवर।<br>3. <b>LIC Jeevan Utsav:</b> जीवन भर 10% गारंटीड इनकम।';
+    }
+    if (q.includes('pension') || q.includes('retire') || q.includes('akshay') || q.includes('shanti') || q.includes('पेंशन')) {
+        return '👴 <b>LIC पेंशन प्लान:</b><br>• <b>Jeevan Akshay VII:</b> एकमुश्त निवेश पर तुरंत अगले महीने से आजीवन पेंशन।<br>• <b>New Jeevan Shanti:</b> कुछ साल बाद से ज़्यादा ब्याज दर पर गारंटीड पेंशन।';
+    }
+    if (q.includes('tax') || q.includes('80c') || q.includes('10d') || q.includes('टैक्स')) {
+        return '📄 <b>टैक्स के फायदे:</b><br>• <b>Section 80C:</b> प्रीमियम पर ₹1.5 लाख तक की टैक्स छूट।<br>• <b>Section 10(10D):</b> मैच्योरिटी राशि (शर्तों के अनुसार) पूरी तरह Tax-Free।';
+    }
+    if (q.includes('document') || q.includes('kagaz') || q.includes('kyc') || q.includes('दस्तावेज')) {
+        return '📋 <b>ज़रूरी दस्तावेज:</b><br>1. आधार कार्ड<br>2. पैन कार्ड<br>3. 1 पासपोर्ट फोटो<br>4. बैंक पासबुक / कैंसिल चेक<br>5. नॉमिनी का विवरण';
+    }
+    if (q.includes('loan') || q.includes('claim') || q.includes('premium') || q.includes('लोन') || q.includes('प्रीमियम')) {
+        return '✅ ज़्यादातर LIC प्लान्स में 1-2 साल बाद <b>लोन सुविधा</b> मिलती है और LIC का क्लेम सेटलमेंट रेशियो <b>98%+</b> है। अनुमानित प्रीमियम जानने के लिए ऊपर दिए <b>Calculator</b> का उपयोग करें।';
+    }
+    if (q.includes('contact') || q.includes('call') || q.includes('number') || q.includes('नंबर')) {
+        return '📞 सही प्लान और सटीक प्रीमियम के लिए आप वेबसाइट के <b>Contact Section</b> में दिए गए नंबर या WhatsApp पर सीधे संपर्क कर सकते हैं।';
+    }
+    return 'मैं इन विषयों पर तुरंत जानकारी दे सकता हूँ:<br>👉 लिखें: <b>Child Plan, Term Plan, Best Plans, Pension, Tax, Loan या Documents</b> — या नीचे दिए बटन पर क्लिक करें!';
+}
+</script>
+<!-- ===== END LIC SMART AI WIDGET ===== -->
 
-            // 2. Child Plans
-            if (q.includes('child') || q.includes('bacch') || q.includes('bach') || q.includes('education') || q.includes('shadi') || q.includes('marriage') || q.includes('tarun') || q.includes('amritbaal') || q.includes('बच्च') || q.includes('पढ़ाई') || q.includes('शादी')) {
-                return `🎓 <strong>LIC चाइल्ड प्लान्स (Child Plans):</strong><br><br>
-                बच्चों की उच्च शिक्षा और शादी के लिए LIC के बेहतरीन प्लान हैं:<br>
-                1. <strong>LIC Amritbaal:</strong> गारंटीड एडिशन (₹80 प्रति ₹1000) के साथ शानदार रिटर्न।<br>
-                2. <strong>LIC Jeevan Tarun:</strong> बच्चे के 20 से 25 साल की उम्र में पढ़ाई के लिए नियमित पैसे।<br><br>
-                ✅ <strong>खास फायदा:</strong> इसमें <em>Premium Waiver Benefit (PWB)</em> राइडर मिलता है—यानी माता-पिता के न रहने पर आगे के प्रीमियम माफ हो जाते हैं और बच्चे को पूरा पैसा मिलता है।`;
-            }
-
-            // 3. Term Insurance
-            if (q.includes('term') || q.includes('pure') || q.includes('amar') || q.includes('tech term') || q.includes('yuva') || q.includes('टर्म')) {
-                return `🛡️ <strong>LIC टर्म इंश्योरेंस (Term Plans):</strong><br><br>
-                कम प्रीमियम में परिवार के लिए बड़ा लाइफ कवर (₹50 लाख से ₹1 करोड़+) लेने के लिए टर्म प्लान सबसे बेस्ट है।<br>
-                • <strong>प्रमुख प्लान:</strong> LIC Jeevan Amar, LIC Tech Term और LIC Yuva Term।<br>
-                • <strong>फायदा:</strong> अनहोनी होने पर परिवार को एकमुश्त या मासिक किस्तों में बड़ी सुरक्षा राशि मिलती है। इसमें स्मोकर्स और नॉन-स्मोकर्स के लिए अलग रेट होते हैं।`;
-            }
-
-            // 4. Jeevan Umang / Utsav (Lifetime Income)
-            if (q.includes('umang') || q.includes('utsav') || q.includes('whole life') || q.includes('lifetime') || q.includes('उमंग') || q.includes('उत्सव') || q.includes('100')) {
-                return `🌟 <strong>आजीवन इनकम वाले प्लान (Whole Life Plans):</strong><br><br>
-                1. <strong>LIC Jeevan Utsav:</strong> सीमित साल (5 से 16 साल) प्रीमियम भरें और उसके बाद जीवन भर हर साल Sum Assured का <strong>10% गारंटीड इनकम</strong> पाएँ।<br>
-                2. <strong>LIC Jeevan Umang:</strong> 100 साल की उम्र तक लाइफ कवर और प्रीमियम टर्म के बाद हर साल <strong>8% गारंटीड रिटर्न</strong>।<br><br>
-                यह प्लान नियमित आय और परिवार के लिए बड़ी विरासत छोड़ने के लिए सबसे लोकप्रिय हैं।`;
-            }
-
-            // 5. Jeevan Anand / Jeevan Labh / Saving / Best Plans
-            if (q.includes('anand') || q.includes('labh') || q.includes('endowment') || q.includes('saving') || q.includes('bachat') || q.includes('best') || q.includes('plan') || q.includes('money back') || q.includes('आनंद') || q.includes('लाभ') || q.includes('बचत') || q.includes('प्लान')) {
-                return `💰 <strong>LIC के सबसे लोकप्रिय बचत और सुरक्षा प्लान (Best Plans):</strong><br><br>
-                1. <strong>LIC Jeevan Labh:</strong> कम साल प्रीमियम भरकर ज़्यादा रिटर्न (लिमिटेड प्रीमियम)।<br>
-                2. <strong>LIC New Jeevan Anand:</strong> "जिंदगी के साथ भी, जिंदगी के बाद भी"—मैच्योरिटी पर पूरा पैसा मिलने के बाद भी जीवन भर लाइफ कवर जारी रहता है।<br>
-                3. <strong>LIC Jeevan Utsav:</strong> जीवन भर 10% गारंटीड सालाना इनकम।<br><br>
-                आप अपनी उम्र और लक्ष्य (बचत, बच्चे या रिटायरमेंट) बताएँ, तो मैं सही प्लान चुनने में मदद कर सकता हूँ!`;
-            }
-
-            // 6. Pension / Retirement Plans
-            if (q.includes('pension') || q.includes('retirement') || q.includes('retire') || q.includes('budhapa') || q.includes('akshay') || q.includes('shanti') || q.includes('पेंशन') || q.includes('रिटायरमेंट')) {
-                return `👴 <strong>LIC पेंशन और रिटायरमेंट प्लान:</strong><br><br>
-                बुढ़ापे में हर महीने पक्की आमदनी (Guaranteed Pension) के लिए:<br>
-                • <strong>LIC Jeevan Akshay VII:</strong> एकमुश्त पैसा जमा करें और तुरंत अगले महीने से जीवन भर पेंशन शुरू।<br>
-                • <strong>LIC New Jeevan Shanti:</strong> कुछ साल बाद से ज़्यादा ब्याज दर पर गारंटीड पेंशन।<br><br>
-                इसमें आप अपने बाद जीवनसाथी (Spouse) के लिए भी पेंशन जारी रखने का विकल्प चुन सकते हैं।`;
-            }
-
-            // 7. Tax Benefits
-            if (q.includes('tax') || q.includes('80c') || q.includes('10(10d)') || q.includes('10d') || q.includes('टैक्स')) {
-                return `📄 <strong>LIC में टैक्स के फायदे (Tax Benefits):</strong><br><br>
-                1. <strong>Section 80C:</strong> भरे गए प्रीमियम पर पुरानी टैक्स व्यवस्था (Old Tax Regime) में सालाना <strong>₹1.5 लाख तक</strong> की टैक्स छूट मिलती है।<br>
-                2. <strong>Section 10(10D):</strong> मैच्योरिटी पर मिलने वाला पैसा (शर्तों के अनुसार) पूरी तरह <strong>Tax-Free</strong> होता है।<br>
-                3. डेथ क्लेम की राशि हमेशा 100% टैक्स-फ्री होती है।`;
-            }
-
-            // 8. Premium / Calculator
-            if (q.includes('premium') || q.includes('kitna') || q.includes('price') || q.includes('cost') || q.includes('calculate') || q.includes('प्रीमियम') || q.includes('पैसा') || q.includes('कैलकुलेट')) {
-                return `🧮 <strong>प्रीमियम कैसे जानें?</strong><br><br>
-                LIC का प्रीमियम आपकी <strong>उम्र (Age), प्लान, Sum Assured (बीमा राशि) और टर्म (अवधि)</strong> पर निर्भर करता है।<br><br>
-                आप इसी वेबसाइट पर ऊपर दिए गए <a href="#calculator" onclick="document.getElementById('ai-chat-window').classList.add('hidden')" class="text-lic-blue underline font-bold">Quick Premium Estimator</a> से तुरंत अनुमानित प्रीमियम चेक कर सकते हैं!`;
-            }
-
-            // 9. Documents Required
-            if (q.includes('document') || q.includes('kagaz') || q.includes('kyc') || q.includes('aadhar') || q.includes('pan') || q.includes('दस्तावेज') || q.includes('कागज')) {
-                return `📋 <strong>नई LIC पॉलिसी के लिए ज़रूरी दस्तावेज (Documents):</strong><br><br>
-                1. आधार कार्ड (Aadhaar Card)<br>
-                2. पैन कार्ड (PAN Card)<br>
-                3. 1 पासपोर्ट साइज़ फोटो<br>
-                4. बैंक पासबुक / कैंसिल चेक (NEFT के लिए)<br>
-                5. नॉमिनी (Nominee) का नाम और जन्मतिथि<br><br>
-                *(बड़े बीमा कवर के लिए इनकम प्रूफ / ITR की ज़रूरत हो सकती है।)*`;
-            }
-
-            // 10. Loan / Surrender / Revival
-            if (q.includes('loan') || q.includes('karz') || q.includes('surrender') || q.includes('band') || q.includes('revival') || q.includes('लोन') || q.includes('सरेंडर')) {
-                return `🏦 <strong>पॉलिसी पर लोन और रिवाइवल:</strong><br><br>
-                • <strong>लोन सुविधा:</strong> ज़्यादातर LIC एंडोमेंट प्लान्स में 1 से 2 साल के पूरे प्रीमियम भरने के बाद आप अपनी पॉलिसी पर कम ब्याज दर पर <strong>लोन</strong> ले सकते हैं।<br>
-                • <strong>बंद पॉलिसी चालू करना (Revival):</strong> अगर आपकी पुरानी पॉलिसी बंद (Lapse) हो गई है, तो 5 साल के अंदर उसे दोबारा चालू कराया जा सकता है।`;
-            }
-
-            // 11. Claim Settlement
-            if (q.includes('claim') || q.includes('maturity') || q.includes('death') || q.includes('क्लेम') || q.includes('मैच्योरिटी')) {
-                return `✅ <strong>क्लेम सेटलमेंट (Claim Settlement):</strong><br><br>
-                LIC भारत की सबसे भरोसेमंद और सरकारी स्वामित्व वाली बीमा कंपनी है, जिसका क्लेम सेटलमेंट रेशियो <strong>98%+</strong> से भी अधिक है।<br><br>
-                मैच्योरिटी क्लेम सीधे आपके बैंक खाते (NEFT) में आता है और किसी भी क्लेम की प्रक्रिया में हम आपको पूरी सहायता प्रदान करते हैं।`;
-            }
-
-            // 12. Contact / Agent
-            if (q.includes('contact') || q.includes('call') || q.includes('phone') || q.includes('number') || q.includes('whatsapp') || q.includes('address') || q.includes('मिलना') || q.includes('नंबर') || q.includes('संपर्क')) {
-                return `📞 <strong>सीधे संपर्क करें:</strong><br><br>
-                व्यक्तिगत सलाह (Free Consultation) और सही प्रीमियम चार्ट के लिए आप वेबसाइट के <a href="#contact" onclick="document.getElementById('ai-chat-window').classList.add('hidden')" class="text-lic-blue underline font-bold">Contact Section</a> में दिए गए फोन नंबर या WhatsApp पर सीधे संपर्क कर सकते हैं।`;
-            }
-
-            // 13. Thanks / Bye
-            if (q.includes('thank') || q.includes('dhanyawad') || q.includes('shukriya') || q.includes('ok') || q.includes('bye') || q.includes('धन्यवाद')) {
-                return `आपका बहुत-बहुत धन्यवाद! 😊 यदि आपको LIC से जुड़ा कोई और सवाल पूछना हो, तो मैं यहीं हूँ।`;
-            }
-
-            // Default Helpful Menu (if unknown query)
-            return `मैं आपके इस सवाल को पूरी तरह समझ नहीं पाया, लेकिन मैं इन विषयों पर तुरंत सही जानकारी दे सकता हूँ:<br><br>
-            👉 लिखें: <strong>"Child Plan"</strong>, <strong>"Term Plan"</strong>, <strong>"Jeevan Utsav"</strong>, <strong>"Pension"</strong>, <strong>"Tax"</strong>, <strong>"Loan"</strong>, या <strong>"Documents"</strong>।<br><br>
-            या फिर नीचे दिए गए नीले बटन (Quick Buttons) पर क्लिक करें!`;
-        }
-
-        // Form Submit Handler
-        aiChatForm.addEventList
 </body>
 </html>
